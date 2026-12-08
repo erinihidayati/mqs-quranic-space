@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQS – My Qur'anic Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F8F7F2;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #EFECE6;
+            --accent-primary: #1F4E3D;
+            --accent-secondary: #B48A3E;
+            --text-primary: #1C2522;
+            --text-secondary: #5C6B66;
+            --border-color: #E2DDD3;
+            --arabic-size: 2rem;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .arabic {
+            font-family: 'Amiri', 'Amiri Quran', serif;
+            direction: rtl;
+            line-height: 2.3;
+            font-size: var(--arabic-size);
+            color: var(--text-primary);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            max-width: 960px;
+            margin: 16px auto 32px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px -8px rgba(31, 78, 61, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--accent-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 999px;
+        }
+
+        .nav-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(31, 78, 61, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 28px;
+        }
+
+        .section-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--accent-primary);
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Controls & Search */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .font-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-surface);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .font-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .font-btn:hover {
+            background: var(--accent-primary);
+            color: #fff;
+            border-color: var(--accent-primary);
+        }
+
+        /* Surah Grid */
+        .surah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .surah-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .surah-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px -6px rgba(31, 78, 61, 0.12);
+        }
+
+        .surah-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .surah-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .surah-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .surah-info span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .surah-arab {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--accent-primary);
+        }
+
+        /* Surah Detail View */
+        .detail-header {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .ayat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ayat-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .ayat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--bg-subtle);
+        }
+
+        .ayat-badge {
+            background: var(--bg-subtle);
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .ayat-text-ar {
+            text-align: right;
+            margin-bottom: 18px;
+        }
+
+        .ayat-text-id {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Mood Feature */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .mood-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mood-card:hover, .mood-card.active {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary);
+            color: #FFFFFF;
+        }
+
+        .mood-icon {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 10px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--accent-primary);
+        }
+
+        .mood-card.active .mood-icon, .mood-card:hover .mood-icon {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+        }
+
+        .mood-card span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .mood-result {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .mood-opening {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--accent-secondary);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .mood-ref {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+        }
+
+        .related-box {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .related-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .related-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .chip:hover {
+            background: var(--accent-primary);
+            color: #fff;
+        }
+
+        /* Zikir Feature */
+        .zikir-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .pill-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-btn.active {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            border-color: var(--accent-primary);
+        }
+
+        .zikir-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .zikir-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .zikir-latin {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin: 12px 0 8px;
+            font-size: 0.95rem;
+        }
+
+        .zikir-arti {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .counter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: var(--bg-primary);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .counter-status {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .count-now {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .count-target {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .counter-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-count {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .btn-count:active {
+            transform: scale(0.96);
+        }
+
+        .btn-count.done {
+            background: var(--accent-secondary);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .loader {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                margin: 10px 12px 24px;
+                padding: 8px 12px;
+                border-radius: 16px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-tabs {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .nav-btn {
+                flex: 1;
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-mark">ق</div>
+            <span>MQS – My Qur'anic Space</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-btn active" data-tab="quran">Al-Qur'an</button>
+            <button class="nav-btn" data-tab="mood">Qur'an Mood</button>
+            <button class="nav-btn" data-tab="zikir">Zikir Harian</button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- 1. FITUR AL-QUR'AN DIGITAL -->
+        <section id="sec-quran" class="section active">
+            <div id="surah-list-view">
+                <div class="section-header">
+                    <h1>Al-Qur'an Digital</h1>
+                    <p>Baca dan telusuri 114 surah lengkap dengan terjemahan bahasa Indonesia.</p>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-surah" placeholder="Cari nama surah atau nomor (misal: Al-Mulk, 67)...">
+                    </div>
+                </div>
+
+                <div id="surah-container" class="surah-grid">
+                    <div class="loader">Memuat daftar 114 surah dari EQuran.id...</div>
+                </div>
+            </div>
+
+            <div id="surah-detail-view" style="display: none;">
+                <div class="detail-header">
+                    <div>
+                        <button class="back-btn" id="btn-back-surah">&larr; Daftar Surah</button>
+                        <h2 id="detail-title" style="font-size: 1.5rem;"></h2>
+                        <p id="detail-meta" style="opacity: 0.85; font-size: 0.9rem;"></p>
+                    </div>
+                    <div class="surah-arab" id="detail-arab" style="color: #fff; font-size: 2.2rem;"></div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-ayat" placeholder="Cari nomor ayat atau kata dalam terjemahan...">
+                    </div>
+                    <div class="font-controls">
+                        <span>Ukuran Arab:</span>
+                        <button class="font-btn" id="font-dec">A-</button>
+                        <button class="font-btn" id="font-inc">A+</button>
+                    </div>
+                </div>
+
+                <div id="ayat-container" class="ayat-list"></div>
+            </div>
+        </section>
+
+        <!-- 2. FITUR QUR'AN MOOD -->
+        <section id="sec-mood" class="section">
+            <div class="section-header">
+                <h1>Qur'an Mood</h1>
+                <p>Pilih kondisi perasaanmu saat ini untuk menemukan ayat penenang hati.</p>
+            </div>
+
+            <div class="mood-grid" id="mood-grid"></div>
+
+            <div id="mood-display" class="mood-result" style="display: none;">
+                <div class="mood-opening" id="mood-opening"></div>
+                <div id="mood-ayat-content">
+                    <div class="loader">Mengambil ayat dari EQuran.id...</div>
+                </div>
+                <div class="related-box">
+                    <h4>Rekomendasi Ayat Terkait</h4>
+                    <div class="related-chips" id="mood-related"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FITUR ZIKIR HARIAN -->
+        <section id="sec-zikir" class="section">
+            <div class="section-header">
+                <h1>Zikir Harian</h1>
+                <p>Bacaan zikir harian dilengkapi penghitung interaktif yang tersimpan otomatis.</p>
+            </div>
+
+            <div class="zikir-pills" id="zikir-categories"></div>
+            <div class="zikir-list" id="zikir-list"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const API_BASE = 'https://equran.id/api/v2';
+        let allSurahs = [];
+        let currentAyats = [];
+        let currentArabicSize = 2.0;
+
+        // Navigasi Tab Utama
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`sec-${btn.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Pengaturan Ukuran Font Arab
+        document.getElementById('font-inc').addEventListener('click', () => {
+            if (currentArabicSize < 3.2) {
+                currentArabicSize += 0.2;
+                document.documentElement.style.setProperty('--arabic-size', `${currentArabicSize}rem`);
+            }
+        });
+
+        document.getElementById('font-dec').addEventListener('click', () => {
+            if (currentArabicSize > 1.4) {
+                currentArabicSize -= 0.2;
+                document.documentElement.style.setProperty('--arabic-size', `${currentArabicSize}rem`);
+            }
+        });
+
+        // ================= 1. AL-QUR'AN DIGITAL =================
+        async function loadSurahs() {
+            const container = document.getElementById('surah-container');
+            try {
+                const res = await fetch(`${API_BASE}/surat`);
+                const json = await res.json();
+                allSurahs = json.data;
+                renderSurahs(allSurahs);
+            } catch (err) {
+                container.innerHTML = `<div class="loader">Gagal memuat data surah. Periksa koneksi internet Anda.</div>`;
+            }
+        }
+
+        function renderSurahs(list) {
+            const container = document.getElementById('surah-container');
+            if (!list.length) {
+                container.innerHTML = `<div class="loader">Surah tidak ditemukan.</div>`;
+                return;
+            }
+            container.innerHTML = list.map(s => `
+                <div class="surah-card" onclick="openSurah(${s.nomor})">
+                    <div class="surah-left">
+                        <div class="surah-num">${s.nomor}</div>
+                        <div class="surah-info">
+                            <h3>${s.namaLatin}</h3>
+                            <span>${s.arti} &bull; ${s.jumlahAyat} Ayat</span>
+                        </div>
+                    </div>
+                    <div class="surah-arab">${s.nama}</div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('search-surah').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase().trim();
+            const filtered = allSurahs.filter(s =>
+                s.namaLatin.toLowerCase().includes(q) ||
+                s.arti.toLowerCase().includes(q) ||
+                String(s.nomor) === q
+            );
+            renderSurahs(filtered);
+        });
+
+        async function openSurah(nomor) {
+            document.getElementById('surah-list-view').style.display = 'none';
+            document.getElementById('surah-detail-view').style.display = 'block';
+            const ayatContainer = document.getElementById('ayat-container');
+            ayatContainer.innerHTML = `<div class="loader">Memuat ayat-ayat...</div>`;
+            document.getElementById('search-ayat').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            try {
+                const res = await fetch(`${API_BASE}/surat/${nomor}`);
+                const json = await res.json();
+                const data = json.data;
+                currentAyats = data.ayat;
+
+                document.getElementById('detail-title').textContent = `${data.nomor}. ${data.namaLatin}`;
+                document.getElementById('detail-meta').textContent = `${data.arti} • ${data.tempatTurun} • ${data.jumlahAyat} Ayat`;
+                document.getElementById('detail-arab').textContent = data.nama;
+
+                renderAyats(currentAyats, data.namaLatin);
+            } catch (err) {
+                ayatContainer.innerHTML = `<div class="loader">Data ayat belum tersedia atau gagal dimuat.</div>`;
+            }
+        }
+
+        function renderAyats(ayats, surahName) {
+            const container = document.getElementById('ayat-container');
+            if (!ayats.length) {
+                container.innerHTML = `<div class="loader">Ayat tidak ditemukan.</div>`;
+                return;
+            }
+            container.innerHTML = ayats.map(a => `
+                <div class="ayat-item">
+                    <div class="ayat-top">
+                        <span class="ayat-badge">${surahName} : ${a.nomorAyat}</span>
+                    </div>
+                    <div class="arabic ayat-text-ar">${a.teksArab}</div>
+                    <div class="ayat-text-id">${a.teksIndonesia}</div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('search-ayat').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase().trim();
+            const surahName = document.getElementById('detail-title').textContent.split('. ')[1] || '';
+            const filtered = currentAyats.filter(a =>
+                String(a.nomorAyat) === q ||
+                a.teksIndonesia.toLowerCase().includes(q)
+            );
+            renderAyats(filtered, surahName);
+        });
+
+        document.getElementById('btn-back-surah').addEventListener('click', () => {
+            document.getElementById('surah-detail-view').style.display = 'none';
+            document.getElementById('surah-list-view').style.display = 'block';
+        });
+
+        // ================= 2. QUR'AN MOOD =================
+        const moodData = [
+            {
+                id: 'sedih',
+                label: 'Sedih',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+                opening: 'Tidak mengapa jika hatimu terasa berat hari ini. Allah Maha Mengetahui setiap air mata yang jatuh, dan rahmat-Nya jauh lebih luas daripada rasa sedihmu.',
+                surah: 39,
+                ayat: 53,
+                related: [
+                    { label: 'QS. Al-Baqarah [2]: 153', surah: 2, ayat: 153 },
+                    { label: 'QS. At-Taubah [9]: 40', surah: 9, ayat: 40 },
+                    { label: 'QS. Yusuf [12]: 86', surah: 12, ayat: 86 }
+                ]
+            },
+            {
+                id: 'cemas',
+                label: 'Cemas',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+                opening: 'Tarik napas perlahan. Kekhawatiran tentang hari esok tidak akan mengubah takdir, namun mengingat Allah akan menenangkan hatimu sekarang.',
+                surah: 13,
+                ayat: 28,
+                related: [
+                    { label: 'QS. At-Talaq [65]: 3', surah: 65, ayat: 3 },
+                    { label: 'QS. Al-Insyirah [94]: 5-6', surah: 94, ayat: 5 },
+                    { label: 'QS. Ali \'Imran [3]: 173', surah: 3, ayat: 173 }
+                ]
+            },
+            {
+                id: 'lelah',
+                label: 'Lelah',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`,
+                opening: 'Istirahatlah sejenak jika langkahmu terasa berat. Allah tidak pernah membebani pundakmu melebihi batas kesanggupanmu.',
+                surah: 2,
+                ayat: 286,
+                related: [
+                    { label: 'QS. Al-Insyirah [94]: 7-8', surah: 94, ayat: 7 },
+                    { label: 'QS. An-Naba [78]: 9', surah: 78, ayat: 9 },
+                    { label: 'QS. Al-Ankabut [29]: 69', surah: 29, ayat: 69 }
+                ]
+            },
+            {
+                id: 'marah',
+                label: 'Marah',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+                opening: 'Amarah ibarat bara api yang membakar ketenangan diri. Menahan amarah dan memaafkan adalah tanda kekuatan jiwa yang dicintai Allah.',
+                surah: 3,
+                ayat: 134,
+                related: [
+                    { label: 'QS. Asy-Syura [42]: 37', surah: 42, ayat: 37 },
+                    { label: 'QS. Fussilat [41]: 34', surah: 41, ayat: 34 },
+                    { label: 'QS. Al-A\'raf [7]: 199', surah: 7, ayat: 199 }
+                ]
+            },
+            {
+                id: 'bahagia',
+                label: 'Bahagia',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+                opening: 'Nikmati kebahagiaan ini dengan penuh kerendahan hati. Kebahagiaan sejati adalah ketika hati merasakan karunia dan rahmat-Nya.',
+                surah: 10,
+                ayat: 58,
+                related: [
+                    { label: 'QS. Ad-Duha [93]: 11', surah: 93, ayat: 11 },
+                    { label: 'QS. An-Nahl [16]: 97', surah: 16, ayat: 97 },
+                    { label: 'QS. Al-Qasas [28]: 77', surah: 28, ayat: 77 }
+                ]
+            },
+            {
+                id: 'bersyukur',
+                label: 'Bersyukur',
+                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+                opening: 'Syukur adalah kunci pembuka keberkahan. Semakin engkau mensyukuri nikmat yang ada, semakin Allah melapangkan kebaikan untukmu.',
+                surah: 14,
+                ayat: 7,
+                related: [
+                    { label: 'QS. An-Naml [27]: 40', surah: 27, ayat: 40 },
+                    { label: 'QS. Luqman [31]: 12', surah: 31, ayat: 12 },
+                    { label: 'QS. Ar-Rahman [55]: 13', surah: 55, ayat: 13 }
+                ]
+            }
+        ];
+
+        function initMood() {
+            const grid = document.getElementById('mood-grid');
+            grid.innerHTML = moodData.map(m => `
+                <div class="mood-card" data-mood="${m.id}" onclick="selectMood('${m.id}')">
+                    <div class="mood-icon">${m.icon}</div>
+                    <span>${m.label}</span>
+                </div>
+            `).join('');
+        }
+
+        async function selectMood(id) {
+            document.querySelectorAll('.mood-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.mood === id);
+            });
+
+            const mood = moodData.find(m => m.id === id);
+            const display = document.getElementById('mood-display');
+            const contentBox = document.getElementById('mood-ayat-content');
+            const relatedBox = document.getElementById('mood-related');
+
+            display.style.display = 'block';
+            document.getElementById('mood-opening').textContent = mood.opening;
+
+            relatedBox.innerHTML = mood.related.map(r => `
+                <button class="chip" onclick="fetchMoodAyat(${r.surah}, ${r.ayat})">${r.label}</button>
+            `).join('');
+
+            await fetchMoodAyat(mood.surah, mood.ayat);
+        }
+
+        async function fetchMoodAyat(surahNum, ayatNum) {
+            const contentBox = document.getElementById('mood-ayat-content');
+            contentBox.innerHTML = `<div class="loader">Mengambil ayat dari EQuran.id...</div>`;
+
+            try {
+                const res = await fetch(`${API_BASE}/surat/${surahNum}`);
+                const json = await res.json();
+                const surah = json.data;
+                const ayat = surah.ayat.find(a => a.nomorAyat === ayatNum);
+
+                if (!ayat) {
+                    contentBox.innerHTML = `<p>Data ayat belum tersedia.</p>`;
+                    return;
+                }
+
+                contentBox.innerHTML = `
+                    <div class="arabic ayat-text-ar">${ayat.teksArab}</div>
+                    <div class="ayat-text-id">"${ayat.teksIndonesia}"</div>
+                    <div class="mood-ref">QS. ${surah.namaLatin} [${surah.nomor}]: ${ayat.nomorAyat}</div>
+                `;
+            } catch (err) {
+                contentBox.innerHTML = `<p>Data ayat belum tersedia atau gagal dimuat dari server.</p>`;
+            }
+        }
+
+        // ================= 3. ZIKIR HARIAN =================
+        const zikirData = [
+            {
+                id: 'pagi-petang',
+                category: 'Zikir Pagi & Petang',
+                items: [
+                    {
+                        id: 'pp-1',
+                        arab: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَـهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ',
+                        latin: 'Ashbahnaa wa ashbahal mulku lillaah, walhamdulillaah, laa ilaaha illallaahu wahdahu laa syariika lah.',
+                        arti: 'Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada tuhan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya.',
+                        target: 1
+                    },
+                    {
+                        id: 'pp-2',
+                        arab: 'رَضِيْتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِيْنًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',
+                        latin: 'Radhiitu billaahi rabbaa, wa bil-islaami diinaa, wa bi-Muhammadin shallallaahu \'alaihi wa sallama nabiyyaa.',
+                        arti: 'Aku rida Allah sebagai Rabbku, Islam sebagai agamaku, dan Muhammad shallallahu \'alaihi wa sallam sebagai nabiku.',
+                        target: 3
+                    }
+                ]
+            },
+            {
+                id: 'setelah-salat',
+                category: 'Zikir Setelah Salat',
+                items: [
+                    {
+                        id: 'ss-1',
+                        arab: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',
+                        latin: 'Allaahumma antas-salaam wa minkas-salaam, tabaarakta yaa dzal-jalaali wal-ikraam.',
+                        arti: 'Ya Allah, Engkau Maha Sejahtera, dan dari-Mu kesejahteraan. Maha Suci Engkau, wahai Tuhan Pemilik keagungan dan kemuliaan.',
+                        target: 1
+                    }
+                ]
+            },
+            {
+                id: 'istigfar',
+                category: 'Istigfar',
+                items: [
+                    {
+                        id: 'ist-1',
+                        arab: 'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ',
+                        latin: 'Astaghfirullaahal \'azhiim.',
+                        arti: 'Aku memohon ampun kepada Allah Yang Maha Agung.',
+                        target: 100
+                    }
+                ]
+            },
+            {
+                id: 'tasbih',
+                category: 'Tasbih',
+                items: [
+                    {
+                        id: 'tsb-1',
+                        arab: 'سُبْحَانَ اللهِ وَبِحَمْدِهِ',
+                        latin: 'Subhaanallaahi wa bihamdih.',
+                        arti: 'Maha Suci Allah dan segala puji bagi-Nya.',
+                        target: 33
+                    }
+                ]
+            },
+            {
+                id: 'tahmid',
+                category: 'Tahmid',
+                items: [
+                    {
+                        id: 'thm-1',
+                        arab: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِيْنَ',
+                        latin: 'Alhamdulillaahi rabbil \'aalamiin.',
+                        arti: 'Segala puji bagi Allah, Tuhan semesta alam.',
+                        target: 33
+                    }
+                ]
+            },
+            {
+                id: 'takbir',
+                category: 'Takbir',
+                items: [
+                    {
+                        id: 'tkb-1',
+                        arab: 'اَللهُ أَكْبَرُ',
+                        latin: 'Allaahu akbar.',
+                        arti: 'Allah Maha Besar.',
+                        target: 33
+                    }
+                ]
+            },
+            {
+                id: 'selawat',
+                category: 'Selawat',
+                items: [
+                    {
+                        id: 'slw-1',
+                        arab: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
+                        latin: 'Allaahumma shalli \'alaa Muhammadin wa \'alaa aali Muhammad.',
+                        arti: 'Ya Allah, limpahkanlah rahmat kepada Nabi Muhammad dan kepada keluarga Nabi Muhammad.',
+                        target: 10
+                    }
+                ]
+            }
+        ];
+
+        let zikirProgress = JSON.parse(localStorage.getItem('mqs_zikir_progress') || '{}');
+        let activeZikirCat = zikirData[0].id;
+
+        function initZikir() {
+            const catBox = document.getElementById('zikir-categories');
+            catBox.innerHTML = zikirData.map(z => `
+                <button class="pill-btn ${z.id === activeZikirCat ? 'active' : ''}" onclick="selectZikirCategory('${z.id}')">
+                    ${z.category}
+                </button>
+            `).join('');
+            renderZikirItems();
+        }
+
+        function selectZikirCategory(id) {
+            activeZikirCat = id;
+            initZikir();
+        }
+
+        function renderZikirItems() {
+            const cat = zikirData.find(z => z.id === activeZikirCat);
+            const listBox = document.getElementById('zikir-list');
+
+            listBox.innerHTML = cat.items.map(item => {
+                const current = zikirProgress[item.id] || 0;
+                const isDone = current >= item.target;
+                return `
+                    <div class="zikir-card">
+                        <div class="arabic ayat-text-ar">${item.arab}</div>
+                        <div class="zikir-latin">${item.latin}</div>
+                        <div class="zikir-arti">${item.arti}</div>
+                        <div class="counter-bar">
+                            <div class="counter-status">
+                                <span class="count-now" id="count-${item.id}">${current}</span>
+                                <span class="count-target">/ ${item.target}x</span>
+                            </div>
+                            <div class="counter-actions">
+                                <button class="btn-reset" onclick="resetZikir('${item.id}')">Reset</button>
+                                <button class="btn-count ${isDone ? 'done' : ''}" id="btn-${item.id}" onclick="incrementZikir('${item.id}', ${item.target})">
+                                    ${isDone ? 'Selesai ✓' : '+ Hitung'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function incrementZikir(id, target) {
+            zikirProgress[id] = (zikirProgress[id] || 0) + 1;
+            localStorage.setItem('mqs_zikir_progress', JSON.stringify(zikirProgress));
+            renderZikirItems();
+        }
+
+        function resetZikir(id) {
+            zikirProgress[id] = 0;
+            localStorage.setItem('mqs_zikir_progress', JSON.stringify(zikirProgress));
+            renderZikirItems();
+        }
+
+        // Inisialisasi Semua Fitur
+        loadSurahs();
+        initMood();
+        initZikir();
+    </script>
+</body>
+</html>
